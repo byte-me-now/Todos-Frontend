@@ -1,6 +1,10 @@
 import {useTodos} from "../../../entities/todo";
 import {TodoItem} from "./TodoItem.tsx";
 import {Card} from "@heroui/react"
+import {useState} from "react";
+import {TodosFilter} from "../../../features/filter-todos";
+
+export type FilteredState = "all" | "completed"
 
 const TodoList = () => {
   const {
@@ -8,6 +12,8 @@ const TodoList = () => {
     isPending,
     isError,
   } = useTodos();
+
+  const [ filteredTodos, setFilteredTodos ] = useState<FilteredState>("all");
 
   if (isPending) {
     return <p>Загрузка задач...</p>
@@ -18,11 +24,14 @@ const TodoList = () => {
   }
 
   return (
-    <Card>
-      {todos.map((todo) => (
-        <TodoItem todo={todo} key={todo.id}/>
-      ))}
-    </Card>
+    <>
+      <TodosFilter filter={filteredTodos} setFilter={setFilteredTodos} />
+      <Card>
+        {todos.map((todo) => (
+          <TodoItem todo={todo} key={todo.id}/>
+        ))}
+      </Card>
+    </>
   );
 };
 

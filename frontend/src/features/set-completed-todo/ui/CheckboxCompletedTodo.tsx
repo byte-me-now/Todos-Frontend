@@ -19,6 +19,7 @@ const CheckboxCompletedTodo = ({ todo }: { todo: ITodo}) => {
       onValueChange={handleSubmit}
       radius={"full"}
       className={"py-5 px-7"}
+      lineThrough
       classNames={{
         wrapper: [
           "border-black group-data-[hover=true]:before:bg-black/10",
