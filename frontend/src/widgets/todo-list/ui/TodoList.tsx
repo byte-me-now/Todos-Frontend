@@ -1,4 +1,6 @@
 import {useTodos} from "../../../entities/todo";
+import {TodoItem} from "./TodoItem.tsx";
+import {Card} from "@heroui/react"
 
 const TodoList = () => {
   const {
@@ -16,13 +18,11 @@ const TodoList = () => {
   }
 
   return (
-    <ul>
+    <Card>
       {todos.map((todo) => (
-        <li key={todo.id}>
-          {todo.title}
-        </li>
+        <TodoItem todo={todo} />
       ))}
-    </ul>
+    </Card>
   );
 };
 
