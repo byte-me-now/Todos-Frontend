@@ -9,7 +9,7 @@ const DeleteTodoButton = ({ id }: { id: number}) => {
   }
 
   return (
-    <Trash color="#000000" onClick={handleSubmit} strokeWidth={1} className="mr-7 my-auto hover:scale-115 cursor-pointer transition-all"/>
+    <Trash color="#000000" onClick={handleSubmit} strokeWidth={1} className="mr-5 my-auto hover:scale-115 cursor-pointer transition-all"/>
   )
 };
 

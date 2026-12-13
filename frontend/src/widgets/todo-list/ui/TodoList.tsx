@@ -1,8 +1,9 @@
 import {useTodos} from "../../../entities/todo";
-import {TodoItem} from "./TodoItem.tsx";
 import {Card} from "@heroui/react"
 import {useMemo, useState} from "react";
 import {TodosFilter} from "../../../features/filter-todos";
+import {TodoListContent} from "./TodoListContent.tsx";
+
 
 export type FilteredState = "all" | "completed"
 
@@ -26,20 +27,18 @@ const TodoList = () => {
   }, [todos, filteredTodos]);
 
   if (isPending) {
-    return <p>Загрузка задач...</p>
+    return <p className={"text-center py-4"}>Загрузка задач...</p>
   }
 
   if (isError) {
-    return <p>Не удалось загрузить задачи</p>;
+    return <p className={"text-center py-4"}>Не удалось загрузить задачи</p>;
   }
 
   return (
     <>
       <TodosFilter filter={filteredTodos} setFilter={setFilteredTodos} count={filterTodos.length}/>
       <Card>
-        {filterTodos.map((todo) => (
-          <TodoItem todo={todo} key={todo.id}/>
-        ))}
+        <TodoListContent todos={filterTodos} />
       </Card>
     </>
   );

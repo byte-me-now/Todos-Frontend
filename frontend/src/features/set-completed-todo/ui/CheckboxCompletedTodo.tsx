@@ -6,7 +6,6 @@ const CheckboxCompletedTodo = ({ todo }: { todo: ITodo}) => {
   const completedTodoMutation = useCompletedTodo();
 
   const handleSubmit = (isSelected: boolean) => {
-    console.log('yes')
     completedTodoMutation.mutate({
       id: todo.id,
       completed: isSelected
