@@ -4,7 +4,7 @@ import {TodoList} from "../../../widgets/todo-list";
 
 const TodosPage = () => {
   return (
-    <div className="flex flex-col gap-5 justify-center min-h-screen w-125 mx-auto">
+    <div className="flex flex-col gap-5 pt-20 min-h-screen w-125 mx-auto">
       <TodoHeader />
       <CreateTodoForm />
       <TodoList />
