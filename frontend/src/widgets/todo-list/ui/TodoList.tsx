@@ -1,24 +1,16 @@
-import {useTodos} from "../../../entities/todo";
-import {Card} from "@heroui/react"
-import {useMemo, useState} from "react";
-import {TodosFilter} from "../../../features/filter-todos";
-import {TodoListContent} from "./TodoListContent.tsx";
+import { useTodos } from "../../../entities/todo/index.ts";
+import { Card } from "@heroui/react";
+import { useMemo, useState } from "react";
+import { TodosFilter } from "../../../features/filter-todos";
+import { TodoListContent } from "./TodoListContent.tsx";
 
-
-export type FilteredState = "all" | "completed"
+export type FilteredState = "all" | "completed";
 
 const TodoList = () => {
-  const {
-    data: todos,
-    isPending,
-    isError,
-  } = useTodos();
-
-  const [ filteredTodos, setFilteredTodos ] = useState<FilteredState>("all");
-
+  const { data: todos, isPending, isError } = useTodos();
+  const [filteredTodos, setFilteredTodos] = useState<FilteredState>("all");
   const filterTodos = useMemo(() => {
     const todosList = todos ?? [];
-
     if (filteredTodos === "completed") {
       return todosList.filter((todo) => todo.completed);
     }
@@ -26,17 +18,18 @@ const TodoList = () => {
     return todosList;
   }, [todos, filteredTodos]);
 
-  if (isPending) {
-    return <p className={"text-center py-4"}>Загрузка задач...</p>
-  }
+  if (isPending) return <p className={"text-center py-4"}>Загрузка задач...</p>;
 
-  if (isError) {
+  if (isError)
     return <p className={"text-center py-4"}>Не удалось загрузить задачи</p>;
-  }
 
   return (
     <>
-      <TodosFilter filter={filteredTodos} setFilter={setFilteredTodos} count={filterTodos.length}/>
+      <TodosFilter
+        filter={filteredTodos}
+        setFilter={setFilteredTodos}
+        count={filterTodos.length}
+      />
       <Card>
         <TodoListContent todos={filterTodos} />
       </Card>

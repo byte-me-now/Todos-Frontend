@@ -1,1 +1,1 @@
-export { default as useTodos } from "./model/use-todos";
+export { default as useTodos } from "./api/use-todos.ts";

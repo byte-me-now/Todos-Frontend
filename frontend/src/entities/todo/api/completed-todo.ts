@@ -6,7 +6,9 @@ interface CompleteTodoPayload {
   completed: boolean;
 }
 
-export const completedTodo = async (payload: CompleteTodoPayload): Promise<ITodo> => {
+export const completedTodo = async (
+  payload: CompleteTodoPayload,
+): Promise<ITodo> => {
   const { data } = await api.patch(`todos/${payload.id}`, {
     completed: payload.completed,
   });

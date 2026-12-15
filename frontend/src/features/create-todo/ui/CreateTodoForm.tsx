@@ -1,7 +1,7 @@
-import {Form, Input} from "@heroui/react";
+import { Form, Input } from "@heroui/react";
 import CreateTodoButton from "./CreateTodoButton.tsx";
-import useCreateTodo from "../../../entities/todo/model/use-create-todo.ts";
-import type {SyntheticEvent} from "react";
+import useCreateTodo from "../api/use-create-todo.ts";
+import type { SyntheticEvent } from "react";
 
 const CreateTodoForm = () => {
   const createTodoMutation = useCreateTodo();
@@ -15,8 +15,7 @@ const CreateTodoForm = () => {
 
     createTodoMutation.mutate({ title });
     event.currentTarget.reset();
-
-  }
+  };
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -28,12 +27,12 @@ const CreateTodoForm = () => {
         minLength={4}
         maxLength={64}
         classNames={{
-          inputWrapper: "shadow-md"
+          inputWrapper: "shadow-md",
         }}
         endContent={<CreateTodoButton />}
       />
     </Form>
-  )
-}
+  );
+};
 
 export default CreateTodoForm;

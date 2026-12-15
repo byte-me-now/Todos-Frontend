@@ -5,7 +5,9 @@ interface CreateTodoPayload {
   title: string;
 }
 
-export const createTodo = async (payload: CreateTodoPayload): Promise<ITodo> => {
+export const createTodo = async (
+  payload: CreateTodoPayload,
+): Promise<ITodo> => {
   const { data } = await api.post<ITodo>("/todos", payload);
 
   return data;

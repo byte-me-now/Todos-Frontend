@@ -1,16 +1,16 @@
-import {Checkbox} from "@heroui/checkbox";
-import type {ITodo} from "../../../entities/todo/model/types.ts";
-import useCompletedTodo from "../../../entities/todo/model/use-completed-todo.ts";
+import { Checkbox } from "@heroui/checkbox";
+import type { ITodo } from "../../../entities/todo/model/types.ts";
+import useCompletedTodo from "../api/use-completed-todo.ts";
 
-const CheckboxCompletedTodo = ({ todo }: { todo: ITodo}) => {
+const CheckboxCompletedTodo = ({ todo }: { todo: ITodo }) => {
   const completedTodoMutation = useCompletedTodo();
 
   const handleSubmit = (isSelected: boolean) => {
     completedTodoMutation.mutate({
       id: todo.id,
-      completed: isSelected
-    })
-  }
+      completed: isSelected,
+    });
+  };
 
   return (
     <Checkbox
@@ -28,9 +28,10 @@ const CheckboxCompletedTodo = ({ todo }: { todo: ITodo}) => {
         icon: "text-white",
         label: "text-black text-sm leading-tight",
       }}
-    >{todo.title}
+    >
+      {todo.title}
     </Checkbox>
-  )
-}
+  );
+};
 
 export default CheckboxCompletedTodo;
