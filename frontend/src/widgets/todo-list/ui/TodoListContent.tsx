@@ -15,12 +15,10 @@ export const TodoListContent = ({ todos }: TodoListContentProps) => {
         <p className={"text-center py-4"}>У вас пока нет задач :(</p>
       ) : (
         todos.map((todo, index) => (
-          <>
-            <Fragment key={todo.id}>
-              {index > 0 && <Divider />}
-              <TodoItem todo={todo} />
-            </Fragment>
-          </>
+          <Fragment key={todo.id}>
+            {index > 0 && <Divider />}
+            <TodoItem todo={todo} key={index} />
+          </Fragment>
         ))
       )}
       <DeleteCompletedTodosBtn />

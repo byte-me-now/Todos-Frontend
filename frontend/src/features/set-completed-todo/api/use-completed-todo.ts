@@ -10,7 +10,6 @@ const useCompletedTodo = () => {
     onMutate: async (data) => {
       await queryClient.cancelQueries({ queryKey: ["todos"] });
       const previousTodos = queryClient.getQueryData(["todos"]);
-
       queryClient.setQueryData(["todos"], (oldTodos: ITodo[]) => {
         return oldTodos.map((todo: ITodo) =>
           todo.id === data.id ? { ...todo, completed: data.completed } : todo,

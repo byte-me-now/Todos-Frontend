@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { TodosFilter } from "../../../features/filter-todos";
 import { TodoListContent } from "./TodoListContent.tsx";
 
-export type FilteredState = "all" | "completed";
+export type FilteredState = "all" | "completed" | "active";
 
 const TodoList = () => {
   const { data: todos, isPending, isError } = useTodos();
@@ -13,6 +13,9 @@ const TodoList = () => {
     const todosList = todos ?? [];
     if (filteredTodos === "completed") {
       return todosList.filter((todo) => todo.completed);
+    }
+    if (filteredTodos === "active") {
+      return todosList.filter((todo) => !todo.completed);
     }
 
     return todosList;
